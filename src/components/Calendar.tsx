@@ -29,19 +29,19 @@ export default function Calendar({ unavailableDates, selectedDate, onSelectDate 
       <div className="flex items-center justify-between mb-4">
         <button type="button" onClick={() => setViewMonth(subMonths(viewMonth, 1))}
           disabled={isBefore(subMonths(viewMonth, 1), startOfMonth(today))}
-          className="p-2 rounded-lg hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white text-lg">
+          className="p-2 rounded-lg hover:bg-[#f0effa] disabled:opacity-30 disabled:cursor-not-allowed text-[#222039] text-lg">
           ‹
         </button>
-        <span className="font-semibold text-white">{format(viewMonth, "MMMM yyyy")}</span>
+        <span className="font-semibold text-[#222039]">{format(viewMonth, "MMMM yyyy")}</span>
         <button type="button" onClick={() => setViewMonth(addMonths(viewMonth, 1))}
-          className="p-2 rounded-lg hover:bg-white/10 text-white text-lg">
+          className="p-2 rounded-lg hover:bg-[#f0effa] text-[#222039] text-lg">
           ›
         </button>
       </div>
 
       <div className="grid grid-cols-7 mb-1">
         {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => (
-          <div key={d} className="text-center text-xs font-medium text-white/40 py-1">{d}</div>
+          <div key={d} className="text-center text-xs font-medium text-[#57556d] py-1">{d}</div>
         ))}
       </div>
 
@@ -55,10 +55,10 @@ export default function Calendar({ unavailableDates, selectedDate, onSelectDate 
             <button key={day.toISOString()} type="button" disabled={unavail}
               onClick={() => onSelectDate(day)}
               className={["aspect-square rounded-lg text-sm font-medium transition-all",
-                unavail ? "text-white/20 cursor-not-allowed line-through"
-                  : sel ? "bg-[#404040] text-[#0a0a0a] font-bold shadow-lg"
-                  : tod ? "ring-1 ring-[#a3a3a3]/60 text-white hover:bg-white/10"
-                  : "text-white hover:bg-white/10"
+                unavail ? "text-[#57556d] cursor-not-allowed line-through"
+                  : sel ? "bg-[#7044c5] text-white font-bold shadow-lg"
+                  : tod ? "ring-1 ring-[#a3a3a3]/60 text-[#222039] hover:bg-[#f0effa]"
+                  : "text-[#222039] hover:bg-[#f0effa]"
               ].join(" ")}>
               {format(day, "d")}
             </button>
@@ -66,10 +66,10 @@ export default function Calendar({ unavailableDates, selectedDate, onSelectDate 
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-white/50">
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#404040] inline-block" /> Selected</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-white/10 inline-block" /> Available</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-white/5 inline-block" /><span className="line-through">Unavailable</span></span>
+      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#57556d]">
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#7044c5] inline-block" /> Selected</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#f0effa] inline-block" /> Available</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-white inline-block" /><span className="line-through">Unavailable</span></span>
       </div>
     </div>
   );

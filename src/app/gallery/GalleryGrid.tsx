@@ -29,7 +29,7 @@ export default function GalleryGrid() {
   return (
     <>
       {/* Filter tabs */}
-      <div className="bg-[#fafafa] py-4 border-b border-black/5 sticky top-16 z-30">
+      <div className="bg-[#f7f7fc] py-4 border-b border-black/5 sticky top-[72px] z-30">
         <div className="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto pb-1">
           {CATEGORIES.map((cat) => (
             <button
@@ -37,8 +37,8 @@ export default function GalleryGrid() {
               onClick={() => setActive(cat)}
               className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 cat === active
-                  ? "bg-[#0a0a0a] text-white"
-                  : "bg-white text-[#171717]/60 hover:bg-[#0a0a0a]/5"
+                  ? "bg-[#7044c5] text-white"
+                  : "bg-white border border-[#dedbea] text-[#57556d] hover:bg-[#f0effa]"
               }`}
             >
               {cat}
@@ -48,13 +48,13 @@ export default function GalleryGrid() {
       </div>
 
       {/* Grid */}
-      <section className="bg-[#fafafa] py-10">
+      <section className="bg-[#f7f7fc] py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {loading && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="rounded-2xl aspect-[4/3] bg-[#0a0a0a]/5 animate-pulse" />
+                <div key={i} className="rounded-2xl aspect-[4/3] bg-white animate-pulse" />
               ))}
             </div>
           )}
@@ -64,7 +64,7 @@ export default function GalleryGrid() {
               {filtered.map((photo) => (
                 <div
                   key={photo.id}
-                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer bg-[#0a0a0a]/5"
+                  className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer bg-white"
                 >
                   <Image
                     src={photo.url}
@@ -73,12 +73,12 @@ export default function GalleryGrid() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-[#0a0a0a]/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
-                    <span className="bg-[#404040] text-[#0a0a0a] text-xs font-bold px-3 py-1 rounded-full">
+                  <div className="absolute inset-0 bg-white/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                    <span className="bg-[#7044c5] text-white text-xs font-bold px-3 py-1 rounded-full">
                       {photo.category}
                     </span>
                     {photo.caption && (
-                      <p className="text-white font-semibold text-center px-4">{photo.caption}</p>
+                      <p className="text-[#222039] font-semibold text-center px-4">{photo.caption}</p>
                     )}
                   </div>
                 </div>
@@ -87,7 +87,7 @@ export default function GalleryGrid() {
           )}
 
           {!loading && filtered.length === 0 && (
-            <div className="text-center py-20 text-[#171717]/30">
+            <div className="text-center py-20 text-[#57556d]">
               {photos.length === 0
                 ? "No photos yet — check back soon!"
                 : "No photos in this category yet."}

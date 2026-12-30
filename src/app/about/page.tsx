@@ -72,34 +72,34 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="bg-[#0a0a0a] py-16 text-white text-center">
+      <section className="bg-white py-16 text-[#222039] text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">{hero.eyebrow}</p>
+          <p className="text-[#6941b7] text-sm font-semibold tracking-widest uppercase mb-3">{hero.eyebrow}</p>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">{hero.heading}</h1>
-          <p className="text-white/60 text-lg">{hero.subtext}</p>
+          <p className="text-[#57556d] text-lg">{hero.subtext}</p>
         </div>
       </section>
 
-      <section className="bg-[#171717] py-20 text-white">
+      <section className="bg-[#f7f7fc] py-20 text-[#222039]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
-              <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">Who We Are</p>
+              <p className="text-[#6941b7] text-sm font-semibold tracking-widest uppercase mb-3">Who We Are</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-6">{who.heading}</h2>
-              <div className="space-y-4 text-white/65 leading-relaxed">
+              <div className="space-y-4 text-[#57556d] leading-relaxed">
                 {who.paragraph1 && <p>{who.paragraph1}</p>}
                 {who.paragraph2 && <p>{who.paragraph2}</p>}
                 {who.paragraph3 && <p>{who.paragraph3}</p>}
               </div>
-              <Link href="/booking" className="inline-block mt-8 px-8 py-4 rounded-full bg-[#404040] text-white font-bold hover:bg-[#525252] transition-colors">
+              <Link href="/booking" className="inline-block mt-8 px-8 py-4 rounded-full bg-[#7044c5] text-white font-bold hover:bg-[#5933a8] transition-colors">
                 Book Your Event →
               </Link>
             </div>
             {displayedPhotos.length > 0 && (
               <div className="grid grid-cols-2 gap-3">
                 {displayedPhotos.map(photo => (
-                  <div key={photo._id} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white/5">
-                    <Image src={photo.url} alt={photo.caption || "Photo booth event"} fill sizes="(max-width: 1024px) 45vw, 240px" className="object-cover grayscale" />
+                  <div key={photo._id} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white">
+                    <Image src={photo.url} alt={photo.caption || "Photo booth event"} fill sizes="(max-width: 1024px) 45vw, 240px" className="object-cover" />
                   </div>
                 ))}
               </div>
@@ -108,28 +108,28 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#0a0a0a] py-20 text-white">
+      <section className="bg-white py-20 text-[#222039]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">What Drives Us</p>
+            <p className="text-[#6941b7] text-sm font-semibold tracking-widest uppercase mb-2">What Drives Us</p>
             <h2 className="text-3xl sm:text-4xl font-bold">Our Values</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {values.map(v => (
-              <div key={v.title} className="bg-white/5 rounded-2xl p-6 border border-white/5 hover:border-[#a3a3a3]/20 transition-colors">
-                <div className="w-8 h-0.5 bg-[#404040] mb-4" />
+              <div key={v.title} className="bg-white rounded-2xl p-6 border border-[#e7e5f0] hover:border-[#b8a1ed]/20 transition-colors">
+                <div className="w-8 h-0.5 bg-[#7044c5] mb-4" />
                 <h3 className="font-bold text-lg mb-2">{v.title}</h3>
-                <p className="text-white/60 text-sm leading-relaxed">{v.description}</p>
+                <p className="text-[#57556d] text-sm leading-relaxed">{v.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#404040] py-14 text-center text-white">
+      <section className="bg-[#7044c5] py-14 text-center text-white">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">{cta.heading}</h2>
-        <p className="text-white/75 mb-7">{cta.subtext}</p>
-        <Link href="/booking" className="inline-block px-10 py-4 rounded-full bg-white text-[#171717] font-bold hover:bg-white/90 transition-colors">
+        <p className="text-[#57556d] mb-7">{cta.subtext}</p>
+        <Link href="/booking" className="inline-block px-10 py-4 rounded-full bg-white text-[#222039] font-bold hover:bg-white/90 transition-colors">
           Check Availability →
         </Link>
       </section>

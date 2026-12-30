@@ -19,23 +19,23 @@ export default async function BookingPage({
 
   return (
     <>
-      <section className="bg-[#0a0a0a] py-14 text-white text-center">
+      <section className="bg-white py-14 text-[#222039] text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">
+          <p className="text-[#6941b7] text-sm font-semibold tracking-widest uppercase mb-3">
             Real-Time Availability
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-3">Book Your Event</h1>
-          <p className="text-white/60">
+          <p className="text-[#57556d]">
             Check availability and send a booking inquiry in a few easy steps. We&apos;ll follow up
             with the details.
           </p>
-          <p className="text-white/50 text-sm mt-4">{PRICING_DISCLAIMER}</p>
+          <p className="text-[#57556d] text-sm mt-4">{PRICING_DISCLAIMER}</p>
         </div>
       </section>
 
-      <section className="bg-[#0a0a0a] min-h-screen">
+      <section className="bg-white min-h-screen">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-20 pt-4">
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8">
+          <div className="bg-white border border-[#dedbea] rounded-2xl p-6 sm:p-8">
             <Suspense
               fallback={
                 <div className="flex items-center justify-center py-20">
