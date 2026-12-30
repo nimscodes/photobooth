@@ -30,7 +30,7 @@ const RETIRED_ADD_ONS = new Set([
 ]);
 
 function isRetiredAddOn(addOn: SanityAddOn): boolean {
-  return RETIRED_ADD_ONS.has(addOn.addOnId.toLowerCase()) ||
+  return RETIRED_ADD_ONS.has((addOn.addOnId ?? "").toLowerCase()) ||
     /audio guestbook|(?:flower|floral) wall|branded backdrop/i.test(addOn.name);
 }
 
@@ -41,7 +41,9 @@ export async function getPackages(): Promise<Package[]> {
   );
   if (!data || data.length === 0) return PACKAGES;
   const packages = data
-    .filter((p) => !/(?:360\s*(?:video)?\s*booth|(?:roaming|open[- ]air)\s+iPad\s+booth|glam(?:our)?\s+booth)/i.test(`${p.name} ${p.description} ${(p.features ?? []).join(" ")}`))
+    .filter((p) => p && typeof p.packageId === "string" && p.packageId.trim() &&
+      typeof p.name === "string" && p.name.trim() && typeof p.price === "number" &&
+      typeof p.hours === "number" && !/(?:360\s*(?:video)?\s*booth|(?:roaming|open[- ]air)\s+iPad\s+booth|glam(?:our)?\s+booth)/i.test(`${p.name} ${p.description} ${(p.features ?? []).join(" ")}`))
     .map((p) => {
       const features = p.features ?? [];
       return {
@@ -63,7 +65,8 @@ export async function getAddOns(): Promise<AddOn[]> {
     []
   );
   if (!data || data.length === 0) return ADD_ONS;
-  return data.filter((a) => !isRetiredAddOn(a)).map((a) => ({
+  return data.filter((a) => a && typeof a.addOnId === "string" && a.addOnId.trim() &&
+    typeof a.name === "string" && a.name.trim() && typeof a.price === "number" && !isRetiredAddOn(a)).map((a) => ({
     id: a.addOnId,
     name: a.name,
     price: a.price,
