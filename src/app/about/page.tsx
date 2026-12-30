@@ -58,7 +58,7 @@ export default async function AboutPage() {
     `*[_type == "galleryPhoto" && defined(image.asset)] | order(order asc)[0...2]{ _id, "url": image.asset->url, caption }`, []
   )]);
 
-  const aboutPhotos = data?.photos?.filter(photo => photo.url).map(photo => ({
+  const aboutPhotos: { _id: string; url: string; caption?: string }[] = data?.photos?.filter(photo => photo.url).map(photo => ({
     _id: photo._key, url: photo.url,
   })) ?? [];
   const displayedPhotos = aboutPhotos.length ? aboutPhotos : photos;
@@ -99,7 +99,7 @@ export default async function AboutPage() {
               <div className="grid grid-cols-2 gap-3">
                 {displayedPhotos.map(photo => (
                   <div key={photo._id} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white/5">
-                    <Image src={photo.url} alt={"caption" in photo ? photo.caption || "Photo booth event" : "Photo booth event"} fill sizes="(max-width: 1024px) 45vw, 240px" className="object-cover grayscale" />
+                    <Image src={photo.url} alt={photo.caption || "Photo booth event"} fill sizes="(max-width: 1024px) 45vw, 240px" className="object-cover grayscale" />
                   </div>
                 ))}
               </div>
