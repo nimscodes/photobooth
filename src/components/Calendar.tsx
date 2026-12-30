@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronIcon } from "./StatusIcon";
 import {
   format, startOfMonth, endOfMonth, eachDayOfInterval,
   isSameDay, isBefore, startOfDay, addMonths, subMonths, getDay,
@@ -28,14 +29,14 @@ export default function Calendar({ unavailableDates, selectedDate, onSelectDate 
     <div className="w-full">
       <div className="flex items-center justify-between mb-4">
         <button type="button" onClick={() => setViewMonth(subMonths(viewMonth, 1))}
-          disabled={isBefore(subMonths(viewMonth, 1), startOfMonth(today))}
-          className="p-2 rounded-lg hover:bg-[#f0effa] disabled:opacity-30 disabled:cursor-not-allowed text-[#222039] text-lg">
-          ‹
+          aria-label="Previous month" disabled={isBefore(subMonths(viewMonth, 1), startOfMonth(today))}
+          className="p-2 rounded-lg hover:bg-[#f0effa] disabled:opacity-30 disabled:cursor-not-allowed text-[#6941b7] text-lg">
+          <ChevronIcon direction="left" />
         </button>
         <span className="font-semibold text-[#222039]">{format(viewMonth, "MMMM yyyy")}</span>
-        <button type="button" onClick={() => setViewMonth(addMonths(viewMonth, 1))}
-          className="p-2 rounded-lg hover:bg-[#f0effa] text-[#222039] text-lg">
-          ›
+        <button type="button" aria-label="Next month" onClick={() => setViewMonth(addMonths(viewMonth, 1))}
+          className="p-2 rounded-lg hover:bg-[#f0effa] text-[#6941b7] text-lg">
+          <ChevronIcon direction="right" />
         </button>
       </div>
 

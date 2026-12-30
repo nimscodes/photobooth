@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import Calendar from "./Calendar";
+import { CheckIcon } from "./StatusIcon";
 import { EVENT_TYPES, PRICING_DISCLAIMER, type Package, type AddOn } from "@/lib/packages";
 
 type Intent = "book" | "questions" | "checking";
@@ -96,7 +97,7 @@ export default function BookingForm({ defaultPackage, packages, addOns }: { defa
     const pkg = packages.find(p => p.id === form.packageId);
     return (
       <div className="text-center py-16 px-6">
-        <div className="text-5xl mb-4 text-[#6941b7]" aria-hidden="true">✦</div>
+        <div className="mb-4 inline-flex rounded-full bg-[#f0effa] p-4 text-[#6941b7]" aria-hidden="true"><CheckIcon /></div>
         <h2 className="text-2xl font-bold text-[#222039] mb-3">
           {form.intentType === "book" ? "Inquiry Received!" : form.intentType === "questions" ? "Message Sent!" : "Availability Confirmed!"}
         </h2>
@@ -127,7 +128,7 @@ export default function BookingForm({ defaultPackage, packages, addOns }: { defa
           {[1, 2].map(s => (
             <div key={s} className="flex items-center gap-2">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${s === step ? "bg-[#7044c5] text-white" : s < step ? "bg-[#7044c5]/30 text-[#6941b7]" : "bg-[#f0effa] text-[#57556d]"}`}>
-                {s < step ? "✓" : s}
+                {s < step ? <CheckIcon /> : s}
               </div>
               <span className={`text-sm hidden sm:inline ${s === step ? "text-[#222039]" : "text-[#57556d]"}`}>
                 {s === 1 ? "Your Info" : "Event Details"}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CheckIcon } from "@/components/StatusIcon";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getPackages, getAddOns } from "@/lib/getPackages";
@@ -65,7 +66,7 @@ export default async function PackagesPage() {
                   <ul className="space-y-2 mb-6">
                     {pkg.features.map(f => (
                       <li key={f} className="text-sm flex items-start gap-2 text-[#57556d]">
-                        <span className="shrink-0 mt-0.5 text-[#6941b7]">✓</span> {f}
+                        <span className="shrink-0 mt-0.5 text-[#6941b7]"><CheckIcon /></span> {f}
                       </li>
                     ))}
                   </ul>

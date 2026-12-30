@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronIcon } from "./StatusIcon";
 
 interface Testimonial {
   _id: string;
@@ -47,7 +48,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
             aria-label="Previous reviews"
             className="w-10 h-10 rounded-full border border-[#b8a1ed]/40 text-[#6941b7] hover:bg-[#7044c5]/10 transition-colors flex items-center justify-center text-lg"
           >
-            &#8249;
+            <ChevronIcon direction="left" />
           </button>
           <span className="text-[#57556d] text-sm tabular-nums">{page + 1} / {total}</span>
           <button
@@ -55,7 +56,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
             aria-label="Next reviews"
             className="w-10 h-10 rounded-full border border-[#b8a1ed]/40 text-[#6941b7] hover:bg-[#7044c5]/10 transition-colors flex items-center justify-center text-lg"
           >
-            &#8250;
+            <ChevronIcon direction="right" />
           </button>
         </div>
       )}

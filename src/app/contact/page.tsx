@@ -10,6 +10,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+type ContactIconName = "email" | "area" | "address" | "time";
+
+function ContactIcon({ name }: { name: ContactIconName }) {
+  const paths = {
+    email: <><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></>,
+    area: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></>,
+    address: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+    time: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  };
+  return (
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7044c5]/10 text-[#6941b7]" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
+    </span>
+  );
+}
+
 export default async function ContactPage() {
   const settings = await getSiteSettings();
 
@@ -29,15 +45,13 @@ export default async function ContactPage() {
             <h2 className="text-2xl font-bold text-[#222039] mb-6">We&apos;d Love to Hear From You</h2>
             <div className="space-y-5">
               {[
-                { label: "Email", value: "info@eliteeventimages.com", href: "mailto:info@eliteeventimages.com" },
-                { label: "Service Area", value: `${settings.city} & Surrounding Areas` },
-                ...(settings.address ? [{ label: "Address", value: settings.address }] : []),
-                { label: "Response Time", value: "Typically within 1–4 hours" },
+                { icon: "email" as const, label: "Email", value: "info@eliteeventimages.com", href: "mailto:info@eliteeventimages.com" },
+                { icon: "area" as const, label: "Service Area", value: `${settings.city} & Surrounding Areas` },
+                ...(settings.address ? [{ icon: "address" as const, label: "Address", value: settings.address }] : []),
+                { icon: "time" as const, label: "Response Time", value: "Typically within 1–4 hours" },
               ].map(item => (
                 <div key={item.label} className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-[#7044c5]/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#7044c5]" />
-                  </div>
+                  <ContactIcon name={item.icon} />
                   <div>
                     <p className="font-semibold text-[#222039] text-sm">{item.label}</p>
                     {item.href
