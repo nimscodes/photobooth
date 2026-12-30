@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,7 +7,7 @@ import { getSiteSettings } from "@/lib/getSiteSettings";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geist = localFont({ src: "./fonts/geist-latin.woff2", variable: "--font-geist-sans", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
