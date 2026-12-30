@@ -133,7 +133,7 @@ export default async function PackagesPage() {
                     <p className="font-semibold text-[#222039]">{addon.name}</p>
                     {addon.description && <p className="text-xs text-[#57556d] mt-0.5">{addon.description}</p>}
                   </div>
-                  <span className={`font-bold text-lg ${addon.price < 0 ? "text-green-400" : "text-[#6941b7]"}`}>
+                  <span className={`font-bold text-lg ${addon.price < 0 ? "text-emerald-700" : "text-[#6941b7]"}`}>
                     {addon.price < 0 ? `-$${Math.abs(addon.price)}` : `+$${addon.price}`}
                   </span>
                 </div>

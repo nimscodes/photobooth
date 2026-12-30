@@ -128,7 +128,7 @@ export default async function AboutPage() {
 
       <section className="bg-[#7044c5] py-14 text-center text-white">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">{cta.heading}</h2>
-        <p className="text-[#57556d] mb-7">{cta.subtext}</p>
+        <p className="mx-auto max-w-2xl px-4 text-white mb-7">{cta.subtext}</p>
         <Link href="/booking" className="inline-block px-10 py-4 rounded-full bg-white text-[#222039] font-bold hover:bg-white/90 transition-colors">
           Check Availability →
         </Link>

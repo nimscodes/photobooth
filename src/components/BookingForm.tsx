@@ -252,7 +252,7 @@ export default function BookingForm({ defaultPackage, packages, addOns }: { defa
                     <label className="flex items-center gap-3 cursor-pointer group">
                       <input type="checkbox" checked={checked} onChange={() => toggleAddOn(addon.id)} className="w-4 h-4 accent-[#7044c5]" />
                       <span className="text-sm text-[#57556d] group-hover:text-[#222039] transition-colors">
-                        {addon.name} <span className={addon.price < 0 ? "text-green-400" : "text-[#6941b7]"}>
+                        {addon.name} <span className={addon.price < 0 ? "text-emerald-700" : "text-[#6941b7]"}>
                           {addon.price < 0 ? `-$${Math.abs(addon.price)}` : `+$${addon.price}`}
                         </span>
                       </span>
@@ -284,7 +284,7 @@ export default function BookingForm({ defaultPackage, packages, addOns }: { defa
                   {form.addOns.map(id => { const a = addOns.find(x => x.id === id)!; return (
                     <div key={id} className="flex justify-between text-sm text-[#57556d]">
                       <span>{a.name}</span>
-                      <span className={a.price < 0 ? "text-green-400" : ""}>{a.price < 0 ? `-$${Math.abs(a.price)}` : `+$${a.price}`}</span>
+                      <span className={a.price < 0 ? "text-emerald-700" : ""}>{a.price < 0 ? `-$${Math.abs(a.price)}` : `+$${a.price}`}</span>
                     </div>
                   );})}
                 </div>

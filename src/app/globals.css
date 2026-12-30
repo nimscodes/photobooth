@@ -36,7 +36,7 @@ html { scroll-behavior: smooth; }
   text-transform: uppercase;
 }
 .brand-button, .brand-band {
-  background: linear-gradient(115deg, #7044c5, #6545b9 65%, #287f9c);
+  background: linear-gradient(115deg, #7044c5, #6545b9 65%, #22677f);
 }
 :focus-visible { outline: 2px solid #7044c5; outline-offset: 3px; }
 ::-webkit-scrollbar { width: 7px; }
