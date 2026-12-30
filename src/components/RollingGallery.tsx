@@ -28,10 +28,23 @@ export default function RollingGallery({ photos }: { photos: Photo[] }) {
           </div>
         </div>
       )}
-      <div className="mt-4 flex justify-center gap-4 text-sm text-[#6941b7]">
-        <button type="button" onClick={() => { setIndex((index + photos.length - 1) % photos.length); setPaused(true); }}>Previous</button>
-        <button type="button" onClick={() => setPaused(!paused)}>{paused ? "Play gallery" : "Pause gallery"}</button>
-        <button type="button" onClick={() => { setIndex((index + 1) % photos.length); setPaused(true); }}>Next</button>
+      <div className="mt-4 flex justify-center gap-3" aria-label="Gallery controls">
+        <button type="button" aria-label="Previous photo" title="Previous photo" className="gallery-control"
+          onClick={() => { setIndex((index + photos.length - 1) % photos.length); setPaused(true); }}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" aria-label={paused ? "Play gallery" : "Pause gallery"} title={paused ? "Play gallery" : "Pause gallery"}
+          className="gallery-control" onClick={() => setPaused(!paused)}>
+          {paused ? (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m8 5 11 7-11 7z"/></svg>
+          ) : (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 5v14M15 5v14"/></svg>
+          )}
+        </button>
+        <button type="button" aria-label="Next photo" title="Next photo" className="gallery-control"
+          onClick={() => { setIndex((index + 1) % photos.length); setPaused(true); }}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
   );

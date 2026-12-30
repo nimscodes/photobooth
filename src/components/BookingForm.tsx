@@ -96,7 +96,7 @@ export default function BookingForm({ defaultPackage, packages, addOns }: { defa
     const pkg = packages.find(p => p.id === form.packageId);
     return (
       <div className="text-center py-16 px-6">
-        <div className="text-5xl mb-4">✦</div>
+        <div className="text-5xl mb-4 text-[#6941b7]" aria-hidden="true">✦</div>
         <h2 className="text-2xl font-bold text-[#222039] mb-3">
           {form.intentType === "book" ? "Inquiry Received!" : form.intentType === "questions" ? "Message Sent!" : "Availability Confirmed!"}
         </h2>

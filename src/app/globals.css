@@ -56,3 +56,18 @@ html { scroll-behavior: smooth; }
 }
 select { color-scheme: light; }
 select option { background: #fff; color: #222039; }
+
+.gallery-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dedbea;
+  border-radius: 9999px;
+  color: #6941b7;
+  background: white;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.gallery-control:hover { background: #f0effa; border-color: #b8a1ed; }

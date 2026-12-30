@@ -22,7 +22,7 @@ const paths: Record<IconName, React.ReactNode> = {
 
 export default function FeatureIcon({ title }: { title: string }) {
   return (
-    <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600" aria-hidden="true">
+    <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#f0effa] text-[#6941b7]" aria-hidden="true">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
         {paths[iconForTitle(title)]}
       </svg>
