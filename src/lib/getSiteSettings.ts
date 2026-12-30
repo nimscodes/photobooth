@@ -34,7 +34,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     businessName: settings.businessName || BUSINESS_NAME,
     tagline: settings.tagline || BUSINESS_TAGLINE,
     phone: settings.phone || BUSINESS_PHONE,
-    email: settings.email || BUSINESS_EMAIL,
+    email: BUSINESS_EMAIL,
     city: settings.city || BUSINESS_CITY,
     address: settings.address ?? BUSINESS_ADDRESS,
     social: {

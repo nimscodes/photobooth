@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1a1a2e;
+  --foreground: #171717;
 }
 
 @theme inline {
@@ -20,6 +20,22 @@ body {
 html { scroll-behavior: smooth; }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0B1020; }
-::-webkit-scrollbar-thumb { background: #8B5CF640; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #8B5CF680; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #a3a3a340; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a3a3a380; }
+
+.gallery-track { animation: gallery-roll 32s linear infinite; }
+.gallery-window:hover .gallery-track { animation-play-state: paused; }
+@keyframes gallery-roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { animation: none; }
+  .gallery-window { overflow-x: auto; }
+}
+select { color-scheme: dark; }
+select option { background: #171717; color: #fff; }
+
+/* Keep controls legible on dark surfaces. */
+select:focus-visible { outline: 2px solid #d4d4d4; outline-offset: 2px; }

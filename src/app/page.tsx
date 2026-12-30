@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import RollingGallery from "@/components/RollingGallery";
 import { fetchSanity } from "../../sanity/lib/client";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 
@@ -48,7 +50,7 @@ const DEFAULT_TESTIMONIALS = [
 export const revalidate = 60;
 
 export default async function Home() {
-  const [homePage, testimonials] = await Promise.all([
+  const [homePage, testimonials, gallery] = await Promise.all([
     fetchSanity<{ hero?: typeof DEFAULT_HERO; about?: typeof DEFAULT_ABOUT; cta?: typeof DEFAULT_CTA; features?: typeof DEFAULT_FEATURES; howItWorks?: typeof DEFAULT_STEPS }>(
       `*[_type == "homePage"][0]{ hero, about, cta, features, howItWorks }`,
       {}
@@ -56,6 +58,10 @@ export default async function Home() {
     fetchSanity<typeof DEFAULT_TESTIMONIALS>(
       `*[_type == "testimonial" && featured != false] | order(order asc)[0...6]{ _id, name, eventLabel, quote, rating }`,
       DEFAULT_TESTIMONIALS
+    ),
+    fetchSanity<{ _id: string; url: string; caption?: string }[]>(
+      `*[_type == "galleryPhoto" && defined(image.asset)] | order(order asc){ _id, "url": image.asset->url, caption }`,
+      []
     ),
   ]);
 
@@ -73,68 +79,50 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-[#0B1020] text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 25% 50%, #8B5CF6 0%, transparent 55%), radial-gradient(circle at 80% 20%, #22d3ee 0%, transparent 50%)" }} />
+      <section className="relative bg-[#0a0a0a] text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 25% 50%, #a3a3a3 0%, transparent 55%), radial-gradient(circle at 80% 20%, #a3a3a3 0%, transparent 50%)" }} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-36 text-center">
-          <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-6">
-            Serving the DFW Metroplex and Surrounding Areas
-          </p>
-          <div className="mb-2">
-            <span className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-widest font-serif">ELITE</span>
-          </div>
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <span className="text-[#8B5CF6] text-xl sm:text-2xl font-bold tracking-[0.2em]">EVENT</span>
-            <span className="text-white/30 text-2xl">✦</span>
-            <span className="text-cyan-400 text-xl sm:text-2xl font-bold tracking-[0.2em]">IMAGES</span>
-          </div>
+          <Image src="/logo.jpg" alt="Elite Event Images" width={240} height={240} priority className="mx-auto mb-8 h-44 w-44 object-contain grayscale" />
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">{hero.headline}</h1>
           <p className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto mb-10">{hero.subtext}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/booking" className="px-8 py-4 rounded-full bg-[#8B5CF6] text-white font-bold text-base hover:bg-[#7c3aed] transition-all hover:scale-105">
+            <Link href="/booking" className="px-8 py-4 rounded-full bg-[#404040] text-white font-bold text-base hover:bg-[#525252] transition-all hover:scale-105">
               Book Your Date →
             </Link>
             <Link href="/packages" className="px-8 py-4 rounded-full border border-white/20 text-white font-medium text-base hover:border-white/50 hover:bg-white/5 transition-colors">
               View Packages
             </Link>
           </div>
-          <div className="mt-14 flex flex-wrap gap-8 justify-center">
-            {[
-              [hero.stat1Value, hero.stat1Label],
-              [hero.stat2Value, hero.stat2Label],
-              [hero.stat3Value, hero.stat3Label],
-            ].map(([n, l]) => (
-              <div key={l}><p className="text-3xl font-bold text-[#8B5CF6]">{n}</p><p className="text-white/50 text-sm mt-0.5">{l}</p></div>
-            ))}
-          </div>
+          {gallery.length > 0 && <RollingGallery photos={gallery} />}
         </div>
       </section>
 
       {/* About */}
-      <section className="bg-[#0B1020] py-20 text-white">
+      <section className="bg-[#0a0a0a] py-20 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-3">About Elite Event Images</p>
+          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">About Elite Event Images</p>
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">{about.heading}</h2>
           <div className="space-y-4 text-white/60 leading-relaxed max-w-3xl mx-auto">
             {about.paragraph1 && <p>{about.paragraph1}</p>}
             {about.paragraph2 && <p>{about.paragraph2}</p>}
             {about.paragraph3 && <p>{about.paragraph3}</p>}
           </div>
-          <Link href="/about" className="inline-block mt-8 text-[#a78bfa] font-semibold hover:text-white transition-colors">
+          <Link href="/about" className="inline-block mt-8 text-[#d4d4d4] font-semibold hover:text-white transition-colors">
             More About Us →
           </Link>
         </div>
       </section>
 
       {/* Features */}
-      <section className="bg-[#111827] py-20">
+      <section className="bg-[#171717] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-2">Why Choose Us</p>
+            <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">Why Choose Us</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">Everything You Need for the Perfect Event</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map(f => (
-              <div key={f.title} className="bg-white/5 rounded-2xl p-6 border border-white/5 hover:border-[#8B5CF6]/20 transition-colors">
+              <div key={f.title} className="bg-white/5 rounded-2xl p-6 border border-white/5 hover:border-[#a3a3a3]/20 transition-colors">
                 <div className="text-3xl mb-4">{f.icon}</div>
                 <h3 className="font-bold text-white text-lg mb-2">{f.title}</h3>
                 <p className="text-white/55 text-sm leading-relaxed">{f.description}</p>
@@ -145,16 +133,16 @@ export default async function Home() {
       </section>
 
       {/* How it works */}
-      <section className="bg-[#0B1020] py-20">
+      <section className="bg-[#0a0a0a] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-2">Simple Process</p>
+            <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">Simple Process</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">How It Works</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {steps.map(s => (
               <div key={s.step} className="text-center">
-                <div className="text-5xl font-black text-[#8B5CF6]/20 mb-3">{s.step}</div>
+                <div className="text-5xl font-black text-[#a3a3a3]/20 mb-3">{s.step}</div>
                 <h3 className="font-bold text-xl text-white mb-2">{s.title}</h3>
                 <p className="text-white/55 leading-relaxed">{s.description}</p>
               </div>
@@ -164,14 +152,14 @@ export default async function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-[#111827] py-20 text-white">
+      <section className="bg-[#171717] py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-2">Client Love</p>
+            <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">Client Love</p>
             <h2 className="text-3xl sm:text-4xl font-bold">What Our Clients Are Saying</h2>
             <div className="flex justify-center gap-0.5 mt-3">
               {[...Array(5)].map((_, i) => (
-                <svg key={i} className="w-5 h-5 text-[#8B5CF6]" fill="currentColor" viewBox="0 0 20 20">
+                <svg key={i} className="w-5 h-5 text-[#a3a3a3]" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
@@ -180,7 +168,7 @@ export default async function Home() {
           </div>
           <TestimonialCarousel testimonials={testimonialList} />
           <div className="text-center mt-10">
-            <Link href="/booking" className="inline-block px-8 py-4 rounded-full bg-[#8B5CF6] text-white font-bold hover:bg-[#7c3aed] transition-colors">
+            <Link href="/booking" className="inline-block px-8 py-4 rounded-full bg-[#404040] text-white font-bold hover:bg-[#525252] transition-colors">
               Book Your Event →
             </Link>
           </div>
@@ -188,11 +176,11 @@ export default async function Home() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#8B5CF6] py-16">
+      <section className="bg-[#404040] py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">{cta.heading}</h2>
           <p className="text-white/75 text-lg mb-8">{cta.subtext}</p>
-          <Link href="/booking" className="px-10 py-4 rounded-full bg-white text-[#8B5CF6] font-bold text-base hover:bg-white/90 transition-colors">
+          <Link href="/booking" className="px-10 py-4 rounded-full bg-white text-[#171717] font-bold text-base hover:bg-white/90 transition-colors">
             Check Availability &amp; Book →
           </Link>
         </div>

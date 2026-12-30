@@ -75,7 +75,7 @@ export const PACKAGES: Package[] = [
 ];
 
 export const PRICING_DISCLAIMER =
-  "Prices are proposed starting rates for discussion, not confirmed final rates. Confirm travel fees, taxes, deposits, overtime, and booking terms.";
+  "Prices are proposed starting rates for discussion, not confirmed final rates. Confirm travel fees, taxes, add-ons, and booking terms.";
 
 export const ADD_ONS: AddOn[] = [
   {

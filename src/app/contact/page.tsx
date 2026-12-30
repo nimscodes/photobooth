@@ -15,44 +15,43 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="bg-[#0B1020] py-14 text-white text-center">
+      <section className="bg-[#0a0a0a] py-14 text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-3">Let&apos;s Connect</p>
+          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">Let&apos;s Connect</p>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-3">Contact Us</h1>
           <p className="text-white/60">Questions? Ready to chat? We typically respond within a few hours.</p>
         </div>
       </section>
 
-      <section className="bg-[#111827] py-16">
+      <section className="bg-[#171717] py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <h2 className="text-2xl font-bold text-white mb-6">We&apos;d Love to Hear From You</h2>
             <div className="space-y-5">
               {[
-                { label: "Phone", value: settings.phone, href: `tel:${settings.phone.replace(/\D/g, "")}` },
-                { label: "Email", value: settings.email, href: `mailto:${settings.email}` },
+                { label: "Email", value: "info@eliteeventimages.com", href: "mailto:info@eliteeventimages.com" },
                 { label: "Service Area", value: `${settings.city} & Surrounding Areas` },
                 ...(settings.address ? [{ label: "Address", value: settings.address }] : []),
                 { label: "Response Time", value: "Typically within 1–4 hours" },
               ].map(item => (
                 <div key={item.label} className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-[#8B5CF6]/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
+                  <div className="w-8 h-8 rounded-full bg-[#404040]/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#404040]" />
                   </div>
                   <div>
                     <p className="font-semibold text-white text-sm">{item.label}</p>
                     {item.href
-                      ? <a href={item.href} className="text-[#8B5CF6] hover:underline">{item.value}</a>
+                      ? <a href={item.href} className="text-[#a3a3a3] hover:underline">{item.value}</a>
                       : <p className="text-white/55">{item.value}</p>}
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-10 bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 rounded-2xl p-6 text-white">
-              <p className="font-bold mb-2 text-[#8B5CF6]">Pro Tip</p>
+            <div className="mt-10 bg-[#404040]/10 border border-[#a3a3a3]/20 rounded-2xl p-6 text-white">
+              <p className="font-bold mb-2 text-[#a3a3a3]">Pro Tip</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 Weekends book fast — especially May through October. Check our{" "}
-                <a href="/booking" className="text-[#8B5CF6] hover:underline">availability calendar</a>{" "}
+                <a href="/booking" className="text-[#a3a3a3] hover:underline">availability calendar</a>{" "}
                 and send us an inquiry about your date.
               </p>
             </div>

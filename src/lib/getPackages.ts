@@ -22,20 +22,6 @@ interface SanityAddOn {
   featured?: boolean;
 }
 
-const PACKAGE_INCLUSIONS: Record<string, string[]> = {
-  signature: ["80 photo prints included"],
-  premier: ["150 photo prints included"],
-  elite: ["200 photo prints included", "Prop Table"],
-};
-
-function packageTier(packageId: string, name: string): string | undefined {
-  const identifier = `${packageId} ${name}`.toLowerCase();
-  if (identifier.includes("signature")) return "signature";
-  if (identifier.includes("premier")) return "premier";
-  if (identifier.includes("elite")) return "elite";
-  return undefined;
-}
-
 const RETIRED_ADD_ONS = new Set([
   "audio-guestbook",
   "branded-backdrop",
@@ -58,14 +44,13 @@ export async function getPackages(): Promise<Package[]> {
     .filter((p) => !/(?:360\s*(?:video)?\s*booth|(?:roaming|open[- ]air)\s+iPad\s+booth|glam(?:our)?\s+booth)/i.test(`${p.name} ${p.description} ${(p.features ?? []).join(" ")}`))
     .map((p) => {
       const features = p.features ?? [];
-      const inclusions = PACKAGE_INCLUSIONS[packageTier(p.packageId, p.name) ?? ""] ?? [];
       return {
         id: p.packageId,
         name: p.name,
         price: p.price,
         hours: p.hours,
         description: p.description,
-        features: [...features, ...inclusions.filter((item) => !features.includes(item))],
+        features,
         popular: p.popular ?? false,
       };
     });

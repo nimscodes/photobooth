@@ -23,10 +23,10 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
     <div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {visible.map((t) => (
-          <div key={t._id} className="bg-white/5 border border-white/5 rounded-2xl p-6 flex flex-col gap-4 hover:border-[#8B5CF6]/30 transition-colors">
+          <div key={t._id} className="bg-white/5 border border-white/5 rounded-2xl p-6 flex flex-col gap-4 hover:border-[#a3a3a3]/30 transition-colors">
             <div className="flex gap-0.5">
               {[...Array(t.rating ?? 5)].map((_, i) => (
-                <svg key={i} className="w-4 h-4 text-[#8B5CF6]" fill="currentColor" viewBox="0 0 20 20">
+                <svg key={i} className="w-4 h-4 text-[#a3a3a3]" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               ))}
@@ -34,7 +34,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
             <p className="text-white/70 text-sm leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
             <div className="border-t border-white/5 pt-4">
               <p className="font-semibold text-white text-sm">{t.name}</p>
-              {t.eventLabel && <p className="text-[#8B5CF6] text-xs mt-0.5">{t.eventLabel}</p>}
+              {t.eventLabel && <p className="text-[#a3a3a3] text-xs mt-0.5">{t.eventLabel}</p>}
             </div>
           </div>
         ))}
@@ -45,7 +45,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
           <button
             onClick={prev}
             aria-label="Previous reviews"
-            className="w-10 h-10 rounded-full border border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10 transition-colors flex items-center justify-center text-lg"
+            className="w-10 h-10 rounded-full border border-[#a3a3a3]/40 text-[#a3a3a3] hover:bg-[#404040]/10 transition-colors flex items-center justify-center text-lg"
           >
             &#8249;
           </button>
@@ -53,7 +53,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Te
           <button
             onClick={next}
             aria-label="Next reviews"
-            className="w-10 h-10 rounded-full border border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10 transition-colors flex items-center justify-center text-lg"
+            className="w-10 h-10 rounded-full border border-[#a3a3a3]/40 text-[#a3a3a3] hover:bg-[#404040]/10 transition-colors flex items-center justify-center text-lg"
           >
             &#8250;
           </button>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import Calendar from "./Calendar";
-import { ADD_ONS, EVENT_TYPES, PRICING_DISCLAIMER, type Package } from "@/lib/packages";
+import { EVENT_TYPES, PRICING_DISCLAIMER, type Package, type AddOn } from "@/lib/packages";
 
 type Intent = "book" | "questions" | "checking";
 
@@ -23,21 +23,21 @@ const INIT: FormData = {
   packageId: "", addOns: [], notes: "",
 };
 
-const input = "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#8B5CF6]/50 transition-colors";
-const btn = "px-8 py-3 rounded-full bg-[#8B5CF6] text-[#0B1020] font-semibold text-sm hover:bg-[#7c3aed] transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+const input = "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#a3a3a3]/50 transition-colors";
+const btn = "px-8 py-3 rounded-full bg-[#404040] text-[#0a0a0a] font-semibold text-sm hover:bg-[#525252] transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
       <label className="text-sm font-medium text-white/80">
-        {label}{required && <span className="text-[#8B5CF6] ml-0.5">*</span>}
+        {label}{required && <span className="text-[#a3a3a3] ml-0.5">*</span>}
       </label>
       {children}
     </div>
   );
 }
 
-export default function BookingForm({ defaultPackage, packages }: { defaultPackage?: string; packages: Package[] }) {
+export default function BookingForm({ defaultPackage, packages, addOns }: { defaultPackage?: string; packages: Package[]; addOns: AddOn[] }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<FormData>({ ...INIT, packageId: defaultPackage ?? "" });
   const [unavailable, setUnavailable] = useState<string[]>([]);
@@ -59,7 +59,7 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
 
   function calcTotal() {
     const pkg = packages.find(p => p.id === form.packageId);
-    return (pkg?.price ?? 0) + form.addOns.reduce((s, id) => s + (ADD_ONS.find(a => a.id === id)?.price ?? 0), 0);
+    return (pkg?.price ?? 0) + form.addOns.reduce((s, id) => s + (addOns.find(a => a.id === id)?.price ?? 0), 0);
   }
 
   async function step1Submit(e: React.FormEvent) {
@@ -112,7 +112,7 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
             <p className="text-white/50 text-xs mb-2">Summary</p>
             <p className="text-white font-semibold">{pkg.name} Package</p>
             <p className="text-white/60 text-sm">{form.eventDate ? format(form.eventDate, "MMMM d, yyyy") : ""}</p>
-            <p className="text-[#8B5CF6] font-bold text-2xl mt-3">${calcTotal().toLocaleString()}</p>
+            <p className="text-[#a3a3a3] font-bold text-2xl mt-3">${calcTotal().toLocaleString()}</p>
             <p className="text-white/30 text-xs mt-1">Proposed starting estimate for discussion</p>
           </div>
         )}
@@ -126,7 +126,7 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
         <div className="flex items-center gap-2 mb-8">
           {[1, 2].map(s => (
             <div key={s} className="flex items-center gap-2">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${s === step ? "bg-[#8B5CF6] text-[#0B1020]" : s < step ? "bg-[#8B5CF6]/30 text-[#8B5CF6]" : "bg-white/10 text-white/40"}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${s === step ? "bg-[#404040] text-[#0a0a0a]" : s < step ? "bg-[#404040]/30 text-[#a3a3a3]" : "bg-white/10 text-white/40"}`}>
                 {s < step ? "✓" : s}
               </div>
               <span className={`text-sm hidden sm:inline ${s === step ? "text-white" : "text-white/40"}`}>
@@ -157,12 +157,12 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
           <Field label="Event Date" required>
             <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
               <Calendar unavailableDates={unavailable} selectedDate={form.eventDate} onSelectDate={d => set("eventDate", d)} />
-              {form.eventDate && <p className="mt-3 text-[#8B5CF6] text-sm font-medium">Selected: {format(form.eventDate, "MMMM d, yyyy")}</p>}
+              {form.eventDate && <p className="mt-3 text-[#a3a3a3] text-sm font-medium">Selected: {format(form.eventDate, "MMMM d, yyyy")}</p>}
             </div>
           </Field>
 
           <Field label="Are you ready to book today?" required>
-            <select value={form.intentType} onChange={e => set("intentType", e.target.value as Intent)} className={input}>
+            <select style={{ colorScheme: "dark" }} value={form.intentType} onChange={e => set("intentType", e.target.value as Intent)} className={input}>
               <option value="book">Yes — I want to reserve now</option>
               <option value="questions">I have questions first</option>
               <option value="checking">Just checking availability</option>
@@ -191,7 +191,7 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
               <input type="time" required value={form.eventEndTime} onChange={e => set("eventEndTime", e.target.value)} className={input} />
             </Field>
             <Field label="Event Type" required>
-              <select required value={form.eventType} onChange={e => set("eventType", e.target.value)} className={input}>
+              <select required style={{ colorScheme: "dark" }} value={form.eventType} onChange={e => set("eventType", e.target.value)} className={input}>
                 <option value="">Select event type…</option>
                 {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
@@ -226,16 +226,16 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
           </div>
 
           <div>
-            <p className="text-white font-medium text-sm mb-3">Select a Package <span className="text-[#8B5CF6]">*</span></p>
+            <p className="text-white font-medium text-sm mb-3">Select a Package <span className="text-[#a3a3a3]">*</span></p>
             <div className="grid sm:grid-cols-2 gap-3">
               {packages.map(pkg => (
                 <button key={pkg.id} type="button" onClick={() => set("packageId", pkg.id)}
-                  className={`p-4 rounded-xl border text-left transition-all ${form.packageId === pkg.id ? "border-[#8B5CF6] bg-[#8B5CF6]/10" : "border-white/10 hover:border-white/30"}`}>
+                  className={`p-4 rounded-xl border text-left transition-all ${form.packageId === pkg.id ? "border-[#a3a3a3] bg-[#404040]/10" : "border-white/10 hover:border-white/30"}`}>
                   <p className="font-semibold text-white">
                     {pkg.name}
-                    {pkg.popular && <span className="ml-2 text-xs bg-[#8B5CF6]/20 text-[#8B5CF6] px-2 py-0.5 rounded-full">Popular</span>}
+                    {pkg.popular && <span className="ml-2 text-xs bg-[#404040]/20 text-[#a3a3a3] px-2 py-0.5 rounded-full">Popular</span>}
                   </p>
-                  <p className="text-[#8B5CF6] font-bold mt-1">${pkg.price}</p>
+                  <p className="text-[#a3a3a3] font-bold mt-1">${pkg.price}</p>
                   <p className="text-white/40 text-xs">{pkg.hours} hours</p>
                 </button>
               ))}
@@ -245,14 +245,14 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
           <div>
             <p className="text-white font-medium text-sm mb-3">Add-ons (optional)</p>
             <div className="space-y-3">
-              {ADD_ONS.map(addon => {
+              {addOns.map(addon => {
                 const checked = form.addOns.includes(addon.id);
                 return (
                   <div key={addon.id}>
                     <label className="flex items-center gap-3 cursor-pointer group">
-                      <input type="checkbox" checked={checked} onChange={() => toggleAddOn(addon.id)} className="w-4 h-4 accent-[#8B5CF6]" />
+                      <input type="checkbox" checked={checked} onChange={() => toggleAddOn(addon.id)} className="w-4 h-4 accent-[#a3a3a3]" />
                       <span className="text-sm text-white/80 group-hover:text-white transition-colors">
-                        {addon.name} <span className={addon.price < 0 ? "text-green-400" : "text-[#8B5CF6]"}>
+                        {addon.name} <span className={addon.price < 0 ? "text-green-400" : "text-[#a3a3a3]"}>
                           {addon.price < 0 ? `-$${Math.abs(addon.price)}` : `+$${addon.price}`}
                         </span>
                       </span>
@@ -275,13 +275,13 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
 
           {form.packageId && (() => {
             const pkg = packages.find(p => p.id === form.packageId)!;
-            const addTotal = form.addOns.reduce((s, id) => s + (ADD_ONS.find(a => a.id === id)?.price ?? 0), 0);
+            const addTotal = form.addOns.reduce((s, id) => s + (addOns.find(a => a.id === id)?.price ?? 0), 0);
             return (
               <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                 <p className="text-white/50 text-xs mb-2">Estimated Total</p>
                 <div className="space-y-1">
                   <div className="flex justify-between text-sm text-white/70"><span>{pkg.name} Package</span><span>${pkg.price}</span></div>
-                  {form.addOns.map(id => { const a = ADD_ONS.find(x => x.id === id)!; return (
+                  {form.addOns.map(id => { const a = addOns.find(x => x.id === id)!; return (
                     <div key={id} className="flex justify-between text-sm text-white/70">
                       <span>{a.name}</span>
                       <span className={a.price < 0 ? "text-green-400" : ""}>{a.price < 0 ? `-$${Math.abs(a.price)}` : `+$${a.price}`}</span>
@@ -289,7 +289,7 @@ export default function BookingForm({ defaultPackage, packages }: { defaultPacka
                   );})}
                 </div>
                 <div className="flex justify-between font-bold text-white mt-2 pt-2 border-t border-white/10">
-                  <span>Total</span><span className="text-[#8B5CF6]">${pkg.price + addTotal}</span>
+                  <span>Total</span><span className="text-[#a3a3a3]">${pkg.price + addTotal}</span>
                 </div>
                 <p className="text-white/30 text-xs mt-2">Proposed starting estimate for discussion</p>
               </div>

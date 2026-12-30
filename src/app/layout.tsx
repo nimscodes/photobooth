@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#0B1020]">
+      <body className="min-h-full flex flex-col bg-[#0a0a0a]">
         <Navbar businessName={settings.businessName} />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} />

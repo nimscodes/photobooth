@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { fetchSanity } from "../../../sanity/lib/client";
 import { BUSINESS_NAME, BUSINESS_CITY } from "@/lib/packages";
@@ -43,77 +44,80 @@ const DEFAULT_CTA = {
 };
 
 export default async function AboutPage() {
-  const data = await fetchSanity<{
+  const [data, photos] = await Promise.all([fetchSanity<{
+    photos?: { _key: string; url: string }[];
     hero?: typeof DEFAULT_HERO;
     whoWeAre?: typeof DEFAULT_WHO;
     stats?: typeof DEFAULT_STATS;
     values?: typeof DEFAULT_VALUES;
     cta?: typeof DEFAULT_CTA;
   }>(
-    `*[_type == "aboutPage"][0]{ hero, whoWeAre, stats, values, cta }`,
+    `*[_type == "aboutPage"][0]{ hero, whoWeAre, stats, values, cta, "photos": photos[]{ _key, "url": asset->url } }`,
     {}
-  );
+  ), fetchSanity<{ _id: string; url: string; caption?: string }[]>(
+    `*[_type == "galleryPhoto" && defined(image.asset)] | order(order asc)[0...2]{ _id, "url": image.asset->url, caption }`, []
+  )]);
 
+  const aboutPhotos = data?.photos?.filter(photo => photo.url).map(photo => ({
+    _id: photo._key, url: photo.url,
+  })) ?? [];
+  const displayedPhotos = aboutPhotos.length ? aboutPhotos : photos;
   const hero = { ...DEFAULT_HERO, ...data?.hero };
   const who = { ...DEFAULT_WHO, ...data?.whoWeAre };
   who.paragraph3 = (who.paragraph3 ?? DEFAULT_WHO.paragraph3)
     .replace(/premium backdrops/gi, "polished setups")
     .replace(/fully customizable experiences/gi, "personalized photo layouts");
-  const experienceStats = (data?.stats?.length ? data.stats : DEFAULT_STATS)
-    .filter(item => /years? experience/i.test(item.label ?? ""));
-  const stats = experienceStats.length
-    ? experienceStats
-    : DEFAULT_STATS.filter(item => /years? experience/i.test(item.label));
   const values = data?.values?.length ? data.values : DEFAULT_VALUES;
   const cta = { ...DEFAULT_CTA, ...data?.cta };
 
   return (
     <>
-      <section className="bg-[#0B1020] py-16 text-white text-center">
+      <section className="bg-[#0a0a0a] py-16 text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-3">{hero.eyebrow}</p>
+          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">{hero.eyebrow}</p>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">{hero.heading}</h1>
           <p className="text-white/60 text-lg">{hero.subtext}</p>
         </div>
       </section>
 
-      <section className="bg-[#111827] py-20 text-white">
+      <section className="bg-[#171717] py-20 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
-              <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-3">Who We Are</p>
+              <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">Who We Are</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-6">{who.heading}</h2>
               <div className="space-y-4 text-white/65 leading-relaxed">
                 {who.paragraph1 && <p>{who.paragraph1}</p>}
                 {who.paragraph2 && <p>{who.paragraph2}</p>}
                 {who.paragraph3 && <p>{who.paragraph3}</p>}
               </div>
-              <Link href="/booking" className="inline-block mt-8 px-8 py-4 rounded-full bg-[#8B5CF6] text-white font-bold hover:bg-[#7c3aed] transition-colors">
+              <Link href="/booking" className="inline-block mt-8 px-8 py-4 rounded-full bg-[#404040] text-white font-bold hover:bg-[#525252] transition-colors">
                 Book Your Event →
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-4 max-w-xs mx-auto w-full">
-              {stats.map(item => (
-                <div key={item.label} className="bg-white/5 rounded-2xl p-6 text-center border border-white/5">
-                  <p className="text-3xl font-bold text-[#8B5CF6] mb-1">{item.value}</p>
-                  <p className="text-sm text-white/60">{item.label}</p>
-                </div>
-              ))}
-            </div>
+            {displayedPhotos.length > 0 && (
+              <div className="grid grid-cols-2 gap-3">
+                {displayedPhotos.map(photo => (
+                  <div key={photo._id} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-white/5">
+                    <Image src={photo.url} alt={"caption" in photo ? photo.caption || "Photo booth event" : "Photo booth event"} fill sizes="(max-width: 1024px) 45vw, 240px" className="object-cover grayscale" />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#0B1020] py-20 text-white">
+      <section className="bg-[#0a0a0a] py-20 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-2">What Drives Us</p>
+            <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">What Drives Us</p>
             <h2 className="text-3xl sm:text-4xl font-bold">Our Values</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {values.map(v => (
-              <div key={v.title} className="bg-white/5 rounded-2xl p-6 border border-white/5 hover:border-[#8B5CF6]/20 transition-colors">
-                <div className="w-8 h-0.5 bg-[#8B5CF6] mb-4" />
+              <div key={v.title} className="bg-white/5 rounded-2xl p-6 border border-white/5 hover:border-[#a3a3a3]/20 transition-colors">
+                <div className="w-8 h-0.5 bg-[#404040] mb-4" />
                 <h3 className="font-bold text-lg mb-2">{v.title}</h3>
                 <p className="text-white/60 text-sm leading-relaxed">{v.description}</p>
               </div>
@@ -122,10 +126,10 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#8B5CF6] py-14 text-center text-white">
+      <section className="bg-[#404040] py-14 text-center text-white">
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">{cta.heading}</h2>
         <p className="text-white/75 mb-7">{cta.subtext}</p>
-        <Link href="/booking" className="inline-block px-10 py-4 rounded-full bg-white text-[#8B5CF6] font-bold hover:bg-white/90 transition-colors">
+        <Link href="/booking" className="inline-block px-10 py-4 rounded-full bg-white text-[#171717] font-bold hover:bg-white/90 transition-colors">
           Check Availability →
         </Link>
       </section>

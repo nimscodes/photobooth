@@ -19,11 +19,11 @@ export default function Navbar({ businessName }: { businessName: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0B1020]/95 backdrop-blur border-b border-white/5">
+    <header className="sticky top-0 z-50 bg-[#0a0a0a]/95 backdrop-blur border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
-            <Image src="/logo.jpg" alt={businessName} width={120} height={120} className="h-14 w-14 object-contain" priority />
+            <Image src="/logo.jpg" alt={businessName} width={120} height={120} className="h-14 w-14 object-contain grayscale" priority />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -36,8 +36,8 @@ export default function Navbar({ businessName }: { businessName: string }) {
                   href={link.href}
                   className={
                     isBook
-                      ? "ml-4 px-5 py-2 rounded-full bg-[#8B5CF6] text-white font-semibold text-sm hover:bg-[#7c3aed] transition-colors"
-                      : `px-4 py-2 rounded-md text-sm transition-colors ${active ? "text-[#8B5CF6]" : "text-white/70 hover:text-white"}`
+                      ? "ml-4 px-5 py-2 rounded-full bg-[#404040] text-white font-semibold text-sm hover:bg-[#525252] transition-colors"
+                      : `px-4 py-2 rounded-md text-sm transition-colors ${active ? "text-[#a3a3a3]" : "text-white/70 hover:text-white"}`
                   }
                 >
                   {link.label}
@@ -61,7 +61,7 @@ export default function Navbar({ businessName }: { businessName: string }) {
       </div>
 
       {open && (
-        <div className="md:hidden bg-[#0B1020] border-t border-white/5 px-4 pb-4">
+        <div className="md:hidden bg-[#0a0a0a] border-t border-white/5 px-4 pb-4">
           {LINKS.map((link) => {
             const isBook = link.href === "/booking";
             return (
@@ -71,8 +71,8 @@ export default function Navbar({ businessName }: { businessName: string }) {
                 onClick={() => setOpen(false)}
                 className={
                   isBook
-                    ? "block mt-3 px-5 py-3 rounded-full bg-[#8B5CF6] text-white font-semibold text-center text-sm"
-                    : `block py-3 text-sm border-b border-white/5 ${pathname === link.href ? "text-[#8B5CF6]" : "text-white/70"}`
+                    ? "block mt-3 px-5 py-3 rounded-full bg-[#404040] text-white font-semibold text-center text-sm"
+                    : `block py-3 text-sm border-b border-white/5 ${pathname === link.href ? "text-[#a3a3a3]" : "text-white/70"}`
                 }
               >
                 {link.label}

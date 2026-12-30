@@ -42,36 +42,36 @@ export default async function PackagesPage() {
 
   return (
     <>
-      <section className="bg-[#0B1020] py-16 text-white text-center">
+      <section className="bg-[#0a0a0a] py-16 text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-3">Photo Booth Experiences</p>
+          <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-3">Photo Booth Experiences</p>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Packages &amp; Pricing</h1>
           <p className="text-white/60 text-lg">Make every moment unforgettable with Elite Event Images. From intimate celebrations to unforgettable parties, our photo booth experiences bring personalized keepsakes and fun to your event. Explore our packages and find the perfect fit for your occasion.</p>
           <p className="mt-5 text-sm text-white/70">{PRICING_DISCLAIMER}</p>
         </div>
       </section>
 
-      <section className="bg-[#111827] py-20">
+      <section className="bg-[#171717] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PACKAGES.map(pkg => (
-              <div key={pkg.id} className={`rounded-2xl p-6 relative flex flex-col ${pkg.popular ? "bg-[#8B5CF6] text-white ring-2 ring-[#8B5CF6]" : "bg-white/5 text-white border border-white/10"}`}>
-                {pkg.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#8B5CF6] text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">Most Popular</span>}
+              <div key={pkg.id} className={`rounded-2xl p-6 relative flex flex-col ${pkg.popular ? "bg-[#404040] text-white ring-2 ring-[#a3a3a3]" : "bg-white/5 text-white border border-white/10"}`}>
+                {pkg.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#171717] text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">Most Popular</span>}
                 <div className="mb-auto">
                   <p className="font-bold text-2xl mb-1">{pkg.name}</p>
-                  <p className={`text-4xl font-extrabold mb-1 ${pkg.popular ? "text-white" : "text-[#8B5CF6]"}`}>${pkg.price}</p>
+                  <p className={`text-4xl font-extrabold mb-1 ${pkg.popular ? "text-white" : "text-[#a3a3a3]"}`}>${pkg.price}</p>
                   <p className={`text-sm mb-2 ${pkg.popular ? "text-white/70" : "text-white/50"}`}>{pkg.hours} hours</p>
                   <p className={`text-sm leading-relaxed mb-5 ${pkg.popular ? "text-white/80" : "text-white/55"}`}>{pkg.description}</p>
                   <ul className="space-y-2 mb-6">
                     {pkg.features.map(f => (
                       <li key={f} className={`text-sm flex items-start gap-2 ${pkg.popular ? "text-white/90" : "text-white/70"}`}>
-                        <span className={`shrink-0 mt-0.5 ${pkg.popular ? "text-white" : "text-[#8B5CF6]"}`}>✓</span> {f}
+                        <span className={`shrink-0 mt-0.5 ${pkg.popular ? "text-white" : "text-[#a3a3a3]"}`}>✓</span> {f}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <Link href={`/booking?package=${pkg.id}`} className={`block text-center py-3 rounded-full text-sm font-semibold transition-colors ${pkg.popular ? "bg-white text-[#8B5CF6] hover:bg-white/90" : "border border-[#8B5CF6]/50 text-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-white"}`}>
-                  Inquire about {pkg.name}
+                <Link href={`/booking?package=${pkg.id}`} className={`block text-center py-3 rounded-full text-sm font-semibold transition-colors ${pkg.popular ? "bg-white text-[#171717] hover:bg-white/90" : "border border-[#a3a3a3]/50 text-[#a3a3a3] hover:bg-[#404040] hover:text-white"}`}>
+                  Book Now
                 </Link>
               </div>
             ))}
@@ -81,18 +81,18 @@ export default async function PackagesPage() {
 
       {/* Add-ons with images from Sanity */}
       {imageAddOns.length > 0 && (
-        <section className="bg-[#0B1020] py-20">
+        <section className="bg-[#0a0a0a] py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <p className="text-[#8B5CF6] text-sm font-semibold tracking-widest uppercase mb-2">Customize Your Experience</p>
+              <p className="text-[#a3a3a3] text-sm font-semibold tracking-widest uppercase mb-2">Customize Your Experience</p>
               <h2 className="text-3xl font-bold text-white">Add-On Options</h2>
               <p className="text-white/50 mt-2">Enhance your photo booth with these premium additions</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {imageAddOns.map(addon => (
-                <div key={addon.id} className={`bg-[#111827] rounded-2xl overflow-hidden border transition-colors ${addon.featured ? "border-[#8B5CF6]" : "border-white/10 hover:border-[#8B5CF6]/30"}`}>
+                <div key={addon.id} className={`bg-[#171717] rounded-2xl overflow-hidden border transition-colors ${addon.featured ? "border-[#a3a3a3]" : "border-white/10 hover:border-[#a3a3a3]/30"}`}>
                   {addon.featured && (
-                    <div className="bg-[#8B5CF6] text-center py-1.5 text-xs font-semibold text-white tracking-wide">
+                    <div className="bg-[#404040] text-center py-1.5 text-xs font-semibold text-white tracking-wide">
                       Most Requested
                     </div>
                   )}
@@ -107,8 +107,8 @@ export default async function PackagesPage() {
                     <p className="text-white font-semibold mb-1">{addon.name}</p>
                     {addon.description && <p className="text-white/50 text-xs leading-relaxed mb-3">{addon.description}</p>}
                     <div className="flex items-center justify-between">
-                      <span className="text-[#8B5CF6] font-semibold">+${addon.price}</span>
-                      <span className="bg-[#8B5CF6]/15 text-[#a78bfa] text-xs px-3 py-1 rounded-full">Add on</span>
+                      <span className="text-[#a3a3a3] font-semibold">+${addon.price}</span>
+                      <span className="bg-[#404040]/15 text-[#d4d4d4] text-xs px-3 py-1 rounded-full">Add on</span>
                     </div>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export default async function PackagesPage() {
 
       {/* List-style add-ons */}
       {listAddOns.length > 0 && (
-        <section className="bg-[#111827] py-16">
+        <section className="bg-[#171717] py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold text-white">Available Add-ons</h2>
@@ -133,7 +133,7 @@ export default async function PackagesPage() {
                     <p className="font-semibold text-white">{addon.name}</p>
                     {addon.description && <p className="text-xs text-white/45 mt-0.5">{addon.description}</p>}
                   </div>
-                  <span className={`font-bold text-lg ${addon.price < 0 ? "text-green-400" : "text-[#8B5CF6]"}`}>
+                  <span className={`font-bold text-lg ${addon.price < 0 ? "text-green-400" : "text-[#a3a3a3]"}`}>
                     {addon.price < 0 ? `-$${Math.abs(addon.price)}` : `+$${addon.price}`}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export default async function PackagesPage() {
         </section>
       )}
 
-      <section id="faqs" className="bg-[#0B1020] py-16">
+      <section id="faqs" className="bg-[#0a0a0a] py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-white mb-8 text-center">Good to Know</h2>
           <div className="space-y-4">
@@ -157,9 +157,9 @@ export default async function PackagesPage() {
         </div>
       </section>
 
-      <section className="bg-[#8B5CF6] py-14 text-center text-white">
+      <section className="bg-[#404040] py-14 text-center text-white">
         <h2 className="text-2xl font-bold mb-4">Ready to reserve your date?</h2>
-        <Link href="/booking" className="inline-block px-8 py-3.5 rounded-full bg-white text-[#8B5CF6] font-bold hover:bg-white/90 transition-colors">
+        <Link href="/booking" className="inline-block px-8 py-3.5 rounded-full bg-white text-[#171717] font-bold hover:bg-white/90 transition-colors">
           Book Now →
         </Link>
       </section>

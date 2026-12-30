@@ -27,6 +27,14 @@ export const aboutPage = defineType({
       ],
     }),
     defineField({
+      name: 'photos',
+      title: 'Who We Are Photos',
+      type: 'array',
+      description: 'Add up to two photos to display beside Who We Are.',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      validation: (Rule) => Rule.max(2),
+    }),
+    defineField({
       name: 'stats',
       title: 'Stats (shown beside Who We Are)',
       type: 'array',
