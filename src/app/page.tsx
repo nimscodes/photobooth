@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import RollingGallery from "@/components/RollingGallery";
+import FeatureIcon from "@/components/FeatureIcon";
 import { fetchSanity } from "../../sanity/lib/client";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 
@@ -124,7 +125,7 @@ export default async function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map(f => (
               <div key={f.title} className="bg-white rounded-2xl p-6 border border-[#e7e5f0] hover:border-[#b8a1ed]/20 transition-colors">
-                <div className="text-3xl mb-4">{f.icon}</div>
+                <FeatureIcon title={f.title} />
                 <h3 className="font-bold text-[#222039] text-lg mb-2">{f.title}</h3>
                 <p className="text-[#57556d] text-sm leading-relaxed">{f.description}</p>
               </div>

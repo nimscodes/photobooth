@@ -28,7 +28,9 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="text-center py-10">
-        <div className="text-4xl mb-3">✉️</div>
+        <div className="mx-auto mb-3 inline-flex rounded-full bg-neutral-100 p-3 text-neutral-600" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        </div>
         <h3 className="text-xl font-bold text-[#222039] mb-2">Message Sent!</h3>
         <p className="text-[#57556d]">Thanks, {form.name.split(" ")[0]}! We&apos;ll get back to you within 1–4 hours.</p>
       </div>

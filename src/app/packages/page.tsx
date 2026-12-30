@@ -55,22 +55,22 @@ export default async function PackagesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PACKAGES.map(pkg => (
-              <div key={pkg.id} className={`rounded-2xl p-6 relative flex flex-col ${pkg.popular ? "bg-[#7044c5] text-white ring-2 ring-[#b8a1ed]" : "bg-white text-[#222039] border border-[#dedbea]"}`}>
-                {pkg.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-[#222039] text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">Most Popular</span>}
+              <div key={pkg.id} className={`rounded-2xl p-6 relative flex flex-col ${pkg.popular ? "bg-white text-[#222039] ring-2 ring-[#7044c5] shadow-lg shadow-[#7044c5]/10" : "bg-white text-[#222039] border border-[#dedbea]"}`}>
+                {pkg.popular && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#7044c5] text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">Most Popular</span>}
                 <div className="mb-auto">
                   <p className="font-bold text-2xl mb-1">{pkg.name}</p>
-                  <p className={`text-4xl font-extrabold mb-1 ${pkg.popular ? "text-white" : "text-[#6941b7]"}`}>${pkg.price}</p>
-                  <p className={`text-sm mb-2 ${pkg.popular ? "text-[#57556d]" : "text-[#57556d]"}`}>{pkg.hours} hours</p>
-                  <p className={`text-sm leading-relaxed mb-5 ${pkg.popular ? "text-[#57556d]" : "text-[#57556d]"}`}>{pkg.description}</p>
+                  <p className="text-4xl font-extrabold mb-1 text-[#6941b7]">${pkg.price}</p>
+                  <p className="text-sm mb-2 text-[#57556d]">{pkg.hours} hours</p>
+                  <p className="text-sm leading-relaxed mb-5 text-[#57556d]">{pkg.description}</p>
                   <ul className="space-y-2 mb-6">
                     {pkg.features.map(f => (
-                      <li key={f} className={`text-sm flex items-start gap-2 ${pkg.popular ? "text-[#57556d]" : "text-[#57556d]"}`}>
-                        <span className={`shrink-0 mt-0.5 ${pkg.popular ? "text-white" : "text-[#6941b7]"}`}>✓</span> {f}
+                      <li key={f} className="text-sm flex items-start gap-2 text-[#57556d]">
+                        <span className="shrink-0 mt-0.5 text-[#6941b7]">✓</span> {f}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <Link href={`/booking?package=${pkg.id}`} className={`block text-center py-3 rounded-full text-sm font-semibold transition-colors ${pkg.popular ? "bg-white text-[#222039] hover:bg-white/90" : "border border-[#b8a1ed]/50 text-[#6941b7] hover:bg-[#7044c5] hover:text-white"}`}>
+                <Link href={`/booking?package=${pkg.id}`} className={`block text-center py-3 rounded-full text-sm font-semibold transition-colors ${pkg.popular ? "bg-[#7044c5] text-white hover:bg-[#5933a8]" : "border border-[#b8a1ed]/50 text-[#6941b7] hover:bg-[#7044c5] hover:text-white"}`}>
                   Book Now
                 </Link>
               </div>
